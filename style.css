@@ -1,0 +1,280 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 15, 30, 0.65),
+            rgba(0, 15, 30, 0.75)
+        ),
+        url("aircraft.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 50px;
+}
+
+h1 {
+    font-size: 80px;
+    margin: 0;
+}
+
+h2 {
+    font-size: 32px;
+    color: #4da3ff;
+    margin-top: 10px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+button {
+    background: #1769d5;
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2580f0;
+}
+
+.features {
+    display: flex;
+    gap: 20px;
+    margin-top: 80px;
+}
+
+.feature {
+    flex: 1;
+    padding: 25px;
+    border-radius: 15px;
+
+    background: rgba(10, 25, 40, 0.75);
+    backdrop-filter: blur(10px);
+}
+
+.feature h3 {
+    font-size: 24px;
+    color: #4da3ff;
+}
+
+.feature p {
+    font-size: 16px;
+}
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 50px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+.features {
+    display: flex;
+    gap: 20px;
+    margin-top: 80px;
+}
+
+.feature {
+    flex: 1;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(10, 25, 40, 0.75);
+    backdrop-filter: blur(10px);
+}
+
+.feature h3 {
+    font-size: 24px;
+    color: #4da3ff;
+}
+
+.feature p {
+    font-size: 16px;
+}
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    max-width: 500px;
+
+    background: rgba(10, 25, 40, 0.8);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(77, 163, 255, 0.5);
+    border-radius: 12px;
+
+    font-size: 20px;
+    color: white;
+}
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 550px;
+    margin: 30px 0;
+}
+
+.calculator label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-size: 14px;
+    font-weight: bold;
+    color: #c9d8e8;
+}
+
+.calculator input {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: rgba(8, 22, 38, 0.80);
+    color: white;
+
+    border: 1px solid rgba(77, 163, 255, 0.45);
+    border-radius: 10px;
+
+    font-size: 17px;
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.calculator input:focus {
+    border-color: #4da3ff;
+    background: rgba(10, 30, 50, 0.95);
+
+    box-shadow: 0 0 12px rgba(77, 163, 255, 0.35);
+}
+
+.calculator input:hover {
+    border-color: #4da3ff;
+}
+.creator-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 25px;
+
+    background: rgba(5, 15, 25, 0.75);
+    backdrop-filter: blur(10px);
+
+    border-top: 1px solid rgba(77, 163, 255, 0.3);
+}
+
+.creator-footer p {
+    max-width: none;
+    margin: 5px;
+    font-size: 14px;
+    color: #b8c7d9;
+}
+
+.creator-footer strong {
+    color: #4da3ff;
+}
+.chart-container {
+    max-width: 750px;
+    margin-top: 40px;
+    padding: 25px;
+
+    background: rgba(10, 25, 40, 0.85);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(77, 163, 255, 0.4);
+    border-radius: 15px;
+}
+
+.chart-container h2 {
+    margin-top: 0;
+}
+.about-creator {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    margin-top: 60px;
+    padding: 35px;
+
+    background: rgba(10, 25, 40, 0.85);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(77, 163, 255, 0.4);
+    border-radius: 18px;
+}
+
+.creator-photo {
+    width: 160px;
+    height: 160px;
+
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 3px solid #4da3ff;
+}
+
+.creator-info h2 {
+    margin-top: 0;
+}
+
+.creator-info h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.creator-info p {
+    font-size: 16px;
+}
+.calculator select {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: rgba(8, 22, 38, 0.80);
+    color: white;
+
+    border: 1px solid rgba(77, 163, 255, 0.45);
+    border-radius: 10px;
+
+    font-size: 17px;
+    outline: none;
+}
+
+.calculator select:focus {
+    border-color: #4da3ff;
+    box-shadow: 0 0 12px rgba(77, 163, 255, 0.35);
+}
+.compare-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.compare-buttons button {
+    background: rgba(10, 25, 40, 0.9);
+    border: 1px solid rgba(77, 163, 255, 0.5);
+}
+
+.compare-buttons button:hover {
+    background: rgba(20, 60, 100, 0.95);
+}

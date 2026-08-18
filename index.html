@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AeroSim</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MAIN TITLE -->
+        <h1>AeroSim</h1>
+
+        <h2>Aircraft Performance Laboratory</h2>
+
+        <p>
+            Design. Simulate. Analyze.
+            Explore the science of flight through interactive aerospace simulations.
+        </p>
+
+
+        <!-- AIRCRAFT CALCULATOR -->
+        <div class="calculator">
+<label>
+    Aircraft Preset
+    <select id="aircraftPreset" onchange="loadPreset()">
+        <option value="custom">Custom Aircraft</option>
+        <option value="trainer">Light Trainer</option>
+        <option value="business">Business Jet</option>
+        <option value="airliner">Commercial Airliner</option>
+        <option value="performance">High-Performance Jet</option>
+        <option value="f14">⭐ Connor's Pick — F-14 Tomcat</option>
+    </select>
+</label>
+            <label>
+                Altitude (m)
+                <input
+                    id="altitude"
+                    type="number"
+                    value="0"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                Air Density (kg/m³)
+                <input
+                    id="density"
+                    type="number"
+                    value="1.225"
+                    step="0.001"
+                    readonly
+                >
+            </label>
+
+            <label>
+                Velocity (m/s)
+                <input
+                    id="velocity"
+                    type="number"
+                    value="50"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                Wing Area (m²)
+                <input
+                    id="wingArea"
+                    type="number"
+                    value="20"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                Lift Coefficient (CL)
+                <input
+                    id="liftCoefficient"
+                    type="number"
+                    value="0.5"
+                    step="0.01"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                Drag Coefficient (CD)
+                <input
+                    id="dragCoefficient"
+                    type="number"
+                    value="0.03"
+                    step="0.01"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                Aircraft Mass (kg)
+                <input
+                    id="mass"
+                    type="number"
+                    value="1200"
+                    min="0"
+                >
+            </label>
+
+            <label>
+                Maximum Lift Coefficient (CLmax)
+                <input
+                    id="maxLiftCoefficient"
+                    type="number"
+                    value="1.5"
+                    step="0.1"
+                    min="0"
+                >
+            </label>
+
+        </div>
+
+
+        <!-- CALCULATE BUTTON -->
+        <button onclick="calculateLift()">
+            Calculate ✈
+        </button>
+
+<div class="compare-buttons">
+    <button onclick="saveDesignA()">Save as Design A</button>
+    <button onclick="saveDesignB()">Save as Design B</button>
+    <button onclick="compareDesigns()">Compare Designs</button>
+</div>
+
+<div id="compareResult" class="result-box">
+    Save two aircraft designs to compare them.
+</div>
+        <!-- RESULTS -->
+        <div id="result" class="result-box">
+            Enter your aircraft data and calculate performance.
+        </div>
+
+
+        <!-- PERFORMANCE GRAPH -->
+        <div class="chart-container">
+
+            <h2>Lift & Drag vs. Airspeed</h2>
+
+            <canvas id="liftChart"></canvas>
+
+        </div>
+
+
+        <!-- FEATURES -->
+        <div class="features">
+
+            <div class="feature">
+
+                <h3>Analyze</h3>
+
+                <p>
+                    Calculate lift, drag, stall speed,
+                    aerodynamic efficiency, and aircraft performance.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Design</h3>
+
+                <p>
+                    Adjust aircraft parameters and instantly
+                    see how they affect performance.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Compare</h3>
+
+                <p>
+                    Compare aerodynamic forces across
+                    different aircraft configurations.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <h3>Learn</h3>
+
+                <p>
+                    Explore the physics and aerospace
+                    engineering principles behind flight.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ABOUT THE CREATOR -->
+        <section class="about-creator">
+
+            <img
+                src="connor-headshot.jpeg"
+                alt="AeroSim creator"
+                class="creator-photo"
+            >
+
+            <div class="creator-info">
+
+                <h2>About the Creator</h2>
+
+                <h3>Connor Land</h3>
+
+                <p>
+                    Aspiring aerospace engineer and student at
+                    Sequoyah High School, Class of 2029.
+                </p>
+
+                <p>
+                    I created AeroSim to combine my interests in
+                    aerospace engineering, physics, and computer science
+                    while making aircraft performance concepts interactive
+                    and easier to explore.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="creator-footer">
+
+        <p>
+            Built by <strong>Connor Land</strong>
+        </p>
+
+        <p>
+            Sequoyah High School • Canton, GA • Class of 2029
+        </p>
+
+    </footer>
+
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- AEROSIM JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
