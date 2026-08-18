@@ -3,68 +3,119 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>AeroSim</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
+
 <body>
+
+
+<!-- ====================================== -->
+<!-- START SCREEN -->
+<!-- ====================================== -->
+
 <div id="startScreen" class="start-screen">
 
     <div class="start-overlay">
+
+        <div class="start-badge">
+            AEROSPACE ENGINEERING LAB
+        </div>
 
         <h1>AeroSim</h1>
 
         <h2>Aircraft Performance Laboratory</h2>
 
         <p>
-            Design. Simulate. Optimize.
+            Design. Simulate. Analyze.
             Explore the engineering behind flight.
         </p>
 
-       <button onclick="enterAeroSim()">
-    Enter AeroSim ✈
-</button>
+        <button onclick="enterAeroSim()">
+            Enter AeroSim ✈
+        </button>
 
-<div class="start-credit">
 
-    <img
-        src="connor-headshot.jpeg"
-        alt="Connor Land"
-        class="start-headshot"
-    >
+        <div class="start-credit">
 
-    <div>
-        Created by Connor Land
-        <br>
-        Sequoyah High School • Class of 2029
-    </div>
+            <img
+                src="connor-headshot.jpeg"
+                alt="Connor Land"
+                class="start-headshot"
+            >
 
-</div>
+            <div>
+                <strong>Created by Connor Land</strong>
+                <br>
+                Sequoyah High School • Class of 2029
+            </div>
+
         </div>
 
     </div>
 
 </div>
-    <div class="app-layout">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
 
-            <h2>AeroSim</h2>
+
+<!-- ====================================== -->
+<!-- APP -->
+<!-- ====================================== -->
+
+<div class="app-layout">
+
+
+    <!-- ================================== -->
+    <!-- SIDEBAR -->
+    <!-- ================================== -->
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="sidebar-logo">
+
+                <h2>AeroSim</h2>
+
+                <span>v1.2</span>
+
+            </div>
 
             <p class="sidebar-subtitle">
                 Aircraft Performance Laboratory
             </p>
 
+
             <button onclick="showSection('simulator')">
                 ✈ Simulator
             </button>
 
+            <button onclick="showSection('windTunnel')">
+                🌪️ Virtual Wind Tunnel
+            </button>
+
+            <button onclick="showSection('designLibrary')">
+                💾 Design Library
+            </button>
+
             <button onclick="showSection('missions')">
                 🎯 Mission Mode
+            </button>
+
+            <button onclick="showSection('atmosphere')">
+                🌎 Atmosphere Lab
+            </button>
+
+            <button onclick="showSection('flightEnvelope')">
+                📈 Flight Envelope
             </button>
 
             <button onclick="showSection('optimizer')">
@@ -78,809 +129,3203 @@
             <button onclick="showSection('creator')">
                 👤 About the Creator
             </button>
-<div class="sidebar-creator">
 
-    <img
-        src="connor-headshot.jpeg"
-        alt="Connor Land"
-        class="sidebar-headshot"
-    >
-
-    <div class="sidebar-creator-text">
-
-        <strong>Created by Connor Land</strong>
-
-        <span>
-            Sequoyah High School
-        </span>
-
-        <span>
-            Class of 2029
-        </span>
-
-    </div>
-
-</div>
-        </aside>
+        </div>
 
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+        <div class="sidebar-creator">
 
-
-            <!-- ========================= -->
-            <!-- SIMULATOR -->
-            <!-- ========================= -->
-
-            <section
-                id="simulator"
-                class="page-section active-section"
+            <img
+                src="connor-headshot.jpeg"
+                alt="Connor Land"
+                class="sidebar-headshot"
             >
 
-                <div class="container">
+            <div class="sidebar-creator-text">
 
-                    <h1>AeroSim</h1>
+                <strong>
+                    Created by Connor Land
+                </strong>
+
+                <span>
+                    Sequoyah High School
+                </span>
+
+                <span>
+                    Class of 2029
+                </span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================================== -->
+    <!-- MAIN -->
+    <!-- ================================== -->
+
+    <main class="main-content">
+
+
+
+        <!-- ================================== -->
+        <!-- SIMULATOR -->
+        <!-- ================================== -->
+
+        <section
+            id="simulator"
+            class="page-section active-section"
+        >
+
+            <div class="container">
+
+                <div class="section-eyebrow">
+                    CORE SIMULATION
+                </div>
+
+                <h1>Aircraft Simulator</h1>
+
+                <p class="section-intro">
+                    Configure an aircraft and analyze
+                    its aerodynamic performance.
+                </p>
+
+
+
+                <div class="calculator">
+
+
+                    <label>
+
+                        Aircraft Preset
+
+                        <select
+                            id="aircraftPreset"
+                            onchange="loadPreset()"
+                        >
+
+                            <option value="custom">
+                                Custom Aircraft
+                            </option>
+
+                            <option value="trainer">
+                                Light Trainer
+                            </option>
+
+                            <option value="business">
+                                Business Jet
+                            </option>
+
+                            <option value="airliner">
+                                Commercial Airliner
+                            </option>
+
+                            <option value="performance">
+                                High-Performance Jet
+                            </option>
+
+                            <option value="f14">
+                                ⭐ Connor's Pick — F-14 Tomcat
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+
+                    <!-- F-14 -->
+
+                    <div
+                        id="wingSweepSection"
+                        class="wing-sweep-section"
+                        style="display:none;"
+                    >
+
+                        <div class="subsection-label">
+                            VARIABLE WING DEMONSTRATION
+                        </div>
+
+                        <label>
+
+                            F-14 Wing Sweep
+
+                            <input
+                                id="wingSweep"
+                                type="range"
+                                min="28"
+                                max="60"
+                                value="28"
+                                oninput="updateWingSweep()"
+                            >
+
+                        </label>
+
+                        <p>
+                            Wing Sweep:
+                            <strong>
+                                <span id="wingSweepValue">28</span>°
+                            </strong>
+                        </p>
+
+
+                        <div class="f14-visual">
+
+                            <div class="f14-body"></div>
+
+                            <div
+                                id="leftWing"
+                                class="f14-wing left-wing"
+                            ></div>
+
+                            <div
+                                id="rightWing"
+                                class="f14-wing right-wing"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <label>
+
+                        Altitude (m)
+
+                        <input
+                            id="altitude"
+                            type="number"
+                            value="0"
+                            min="0"
+                            max="20000"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Air Density (kg/m³)
+
+                        <input
+                            id="density"
+                            type="number"
+                            value="1.225"
+                            readonly
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Velocity (m/s)
+
+                        <input
+                            id="velocity"
+                            type="number"
+                            value="50"
+                            min="0"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Wing Area (m²)
+
+                        <input
+                            id="wingArea"
+                            type="number"
+                            value="20"
+                            min="0"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Lift Coefficient (CL)
+
+                        <input
+                            id="liftCoefficient"
+                            type="number"
+                            value="0.5"
+                            step="0.01"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Drag Coefficient (CD)
+
+                        <input
+                            id="dragCoefficient"
+                            type="number"
+                            value="0.03"
+                            step="0.001"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Aircraft Mass (kg)
+
+                        <input
+                            id="mass"
+                            type="number"
+                            value="1200"
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Maximum Lift Coefficient (CLmax)
+
+                        <input
+                            id="maxLiftCoefficient"
+                            type="number"
+                            value="1.5"
+                            step="0.1"
+                        >
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="button-row">
+
+                    <button onclick="calculateLift()">
+                        Calculate Performance ✈
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        onclick="openCurrentDesignInWindTunnel()"
+                    >
+                        Launch in Wind Tunnel 🌪️
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        onclick="showSection('designLibrary')"
+                    >
+                        Save Design 💾
+                    </button>
+
+                </div>
+
+
+
+                <div
+                    id="result"
+                    class="result-box"
+                >
+                    Enter your aircraft data and calculate performance.
+                </div>
+
+
+
+                <div class="chart-container">
+
+                    <div class="subsection-label">
+                        PERFORMANCE CURVE
+                    </div>
 
                     <h2>
-                        Aircraft Performance Laboratory
+                        Lift & Drag vs. Airspeed
+                    </h2>
+
+                    <canvas id="liftChart"></canvas>
+
+                </div>
+
+
+
+                <section class="comparison-section">
+
+                    <div class="subsection-label">
+                        DESIGN STUDY
+                    </div>
+
+                    <h2>
+                        Compare Aircraft Designs
                     </h2>
 
                     <p>
-                        Design. Simulate. Analyze.
-                        Explore the science of flight through
-                        interactive aerospace simulations.
+                        Save two configurations and compare
+                        their aerodynamic performance.
                     </p>
 
 
-                    <div class="calculator">
+                    <div class="compare-buttons">
 
-                        <label>
-                            Aircraft Preset
+                        <button onclick="saveDesignA()">
+                            Save Design A
+                        </button>
 
-                            <select
-                                id="aircraftPreset"
-                                onchange="loadPreset()"
+                        <button onclick="saveDesignB()">
+                            Save Design B
+                        </button>
+
+                        <button onclick="compareDesigns()">
+                            Compare Designs
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="compareResult"
+                        class="comparison-area"
+                    >
+                        Save two designs to begin.
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- WIND TUNNEL -->
+        <!-- ================================== -->
+
+        <section
+            id="windTunnel"
+            class="page-section"
+        >
+
+            <div class="wind-tunnel-page">
+
+
+                <div class="wind-tunnel-header">
+
+                    <div>
+
+                        <div class="section-eyebrow">
+                            INTERACTIVE AERODYNAMICS
+                        </div>
+
+                        <h1>
+                            Virtual Wind Tunnel
+                        </h1>
+
+                        <p>
+                            Change angle of attack, airspeed,
+                            altitude, and wing geometry while
+                            watching AeroSim's airflow model react.
+                        </p>
+
+                    </div>
+
+
+                    <div class="wind-status">
+
+                        <span class="status-dot"></span>
+
+                        Simulation Active
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="wind-layout">
+
+
+                    <!-- 3D VIEW -->
+
+                    <div class="wind-viewport-panel">
+
+
+                        <div class="viewport-toolbar">
+
+                            <span>
+                                3D FLOW VISUALIZATION
+                            </span>
+
+
+                            <div class="button-row">
+
+                                <button
+                                    class="mini-button"
+                                    onclick="resetWindTunnelCamera()"
+                                >
+                                    Reset View
+                                </button>
+
+                                <button
+                                    class="mini-button"
+                                    onclick="toggleWindTunnelPause()"
+                                    id="windPauseButton"
+                                >
+                                    Pause Flow
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="wind-canvas-holder">
+
+                            <div
+                                id="windTunnelCanvas"
+                                class="wind-tunnel-canvas"
+                            ></div>
+
+
+
+                            <!-- STALL WARNING -->
+
+                            <div
+                                id="stallOverlay"
+                                class="stall-overlay"
                             >
 
-                                <option value="custom">
-                                    Custom Aircraft
-                                </option>
+                                <div class="stall-warning-icon">
+                                    ⚠
+                                </div>
 
-                                <option value="trainer">
-                                    Light Trainer
-                                </option>
+                                <strong>
+                                    STALL REGION
+                                </strong>
 
-                                <option value="business">
-                                    Business Jet
-                                </option>
+                                <span>
+                                    Modeled airflow separation detected
+                                </span>
 
-                                <option value="airliner">
-                                    Commercial Airliner
-                                </option>
-
-                                <option value="performance">
-                                    High-Performance Jet
-                                </option>
-
-                                <option value="f14">
-                                    ⭐ Connor's Pick — F-14 Tomcat
-                                </option>
-
-                            </select>
-                        </label>
+                            </div>
 
 
-                        <!-- F-14 WING SWEEP -->
-                        <div
-                            id="wingSweepSection"
-                            class="wing-sweep-section"
-                            style="display: none;"
-                        >
+
+                            <!-- PRESSURE LEGEND -->
+
+                            <div
+                                id="pressureLegend"
+                                class="pressure-legend"
+                            >
+
+                                <div class="subsection-label">
+                                    PRESSURE DISPLAY
+                                </div>
+
+                                <div class="pressure-key">
+
+                                    <span class="pressure-low"></span>
+
+                                    Lower pressure
+
+                                </div>
+
+                                <div class="pressure-key">
+
+                                    <span class="pressure-high"></span>
+
+                                    Higher pressure
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="wind-legend">
+
+                            <span>
+                                → Airflow direction
+                            </span>
+
+                            <span>
+                                Drag to rotate • Scroll to zoom
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CONTROLS -->
+
+                    <aside class="wind-controls">
+
+
+                        <div class="wind-control-section">
+
+                            <div class="subsection-label">
+                                TEST CONDITIONS
+                            </div>
+
 
                             <label>
 
-                                F-14 Wing Sweep
+                                Angle of Attack
+
+                                <div class="slider-value">
+
+                                    <span id="windAoAValue">
+                                        4
+                                    </span>°
+
+                                </div>
 
                                 <input
-                                    id="wingSweep"
+                                    id="windAoA"
                                     type="range"
-                                    min="28"
-                                    max="60"
-                                    value="28"
-                                    oninput="updateWingSweep()"
+                                    min="-5"
+                                    max="20"
+                                    step="1"
+                                    value="4"
+                                    oninput="updateWindTunnel()"
                                 >
 
                             </label>
 
-                            <p>
-                                Wing Sweep:
-                                <strong>
-                                    <span id="wingSweepValue">28</span>°
-                                </strong>
-                            </p>
 
-
-                            <div class="f14-visual">
-
-                                <div class="f14-body"></div>
-
-                                <div
-                                    id="leftWing"
-                                    class="f14-wing left-wing"
-                                ></div>
-
-                                <div
-                                    id="rightWing"
-                                    class="f14-wing right-wing"
-                                ></div>
-
-                            </div>
-
-                        </div>
-
-
-                        <label>
-                            Altitude (m)
-
-                            <input
-                                id="altitude"
-                                type="number"
-                                value="0"
-                                min="0"
-                            >
-                        </label>
-
-
-                        <label>
-                            Air Density (kg/m³)
-
-                            <input
-                                id="density"
-                                type="number"
-                                value="1.225"
-                                step="0.001"
-                                readonly
-                            >
-                        </label>
-
-
-                        <label>
-                            Velocity (m/s)
-
-                            <input
-                                id="velocity"
-                                type="number"
-                                value="50"
-                                min="0"
-                            >
-                        </label>
-
-
-                        <label>
-                            Wing Area (m²)
-
-                            <input
-                                id="wingArea"
-                                type="number"
-                                value="20"
-                                min="0"
-                            >
-                        </label>
-
-
-                        <label>
-                            Lift Coefficient (CL)
-
-                            <input
-                                id="liftCoefficient"
-                                type="number"
-                                value="0.5"
-                                step="0.01"
-                                min="0"
-                            >
-                        </label>
-
-
-                        <label>
-                            Drag Coefficient (CD)
-
-                            <input
-                                id="dragCoefficient"
-                                type="number"
-                                value="0.03"
-                                step="0.001"
-                                min="0"
-                            >
-                        </label>
-
-
-                        <label>
-                            Aircraft Mass (kg)
-
-                            <input
-                                id="mass"
-                                type="number"
-                                value="1200"
-                                min="0"
-                            >
-                        </label>
-
-
-                        <label>
-                            Maximum Lift Coefficient (CLmax)
-
-                            <input
-                                id="maxLiftCoefficient"
-                                type="number"
-                                value="1.5"
-                                step="0.1"
-                                min="0"
-                            >
-                        </label>
-
-                    </div>
-
-
-                    <button onclick="calculateLift()">
-                        Calculate ✈
-                    </button>
-
-
-                    <div
-                        id="result"
-                        class="result-box"
-                    >
-                        Enter your aircraft data and calculate performance.
-                    </div>
-
-
-                    <div class="chart-container">
-
-                        <h2>
-                            Lift & Drag vs. Airspeed
-                        </h2>
-
-                        <canvas id="liftChart"></canvas>
-
-                    </div>
-
-
-                    <section class="comparison-section">
-
-                        <h2>
-                            Compare Aircraft Designs
-                        </h2>
-
-                        <p>
-                            Save two different aircraft configurations
-                            and compare their aerodynamic performance.
-                        </p>
-
-
-                        <div class="compare-buttons">
-
-                            <button onclick="saveDesignA()">
-                                Save as Design A
-                            </button>
-
-                            <button onclick="saveDesignB()">
-                                Save as Design B
-                            </button>
-
-                            <button onclick="compareDesigns()">
-                                Compare Designs
-                            </button>
-
-                        </div>
-
-
-                        <div
-                            id="compareResult"
-                            class="comparison-area"
-                        >
-
-                            <p>
-                                Save two aircraft designs to compare them.
-                            </p>
-
-                        </div>
-
-                    </section>
-
-                </div>
-
-            </section>
-
-
-            <!-- ========================= -->
-            <!-- MISSION MODE -->
-            <!-- ========================= -->
-
-            <section
-                id="missions"
-                class="page-section"
-            >
-
-                <div class="container">
-
-                    <section class="mission-section">
-
-                        <h1>
-                            🎯 Mission Mode
-                        </h1>
-
-                        <p>
-                            Choose a challenge, build your aircraft,
-                            then let AeroSim score your design.
-                        </p>
-
-
-                        <div class="mission-grid">
-
-                            <div class="mission-card">
-
-                                <h3>
-                                    🛬 Short Takeoff
-                                </h3>
-
-                                <p>
-                                    Build an aircraft with strong
-                                    low-speed performance.
-                                </p>
-
-                                <button onclick="selectMission('shortTakeoff')">
-                                    Select Mission
-                                </button>
-
-                            </div>
-
-
-                            <div class="mission-card">
-
-                                <h3>
-                                    🌎 Efficient Cruise
-                                </h3>
-
-                                <p>
-                                    Build an aircraft with strong
-                                    aerodynamic efficiency.
-                                </p>
-
-                                <button onclick="selectMission('efficientCruise')">
-                                    Select Mission
-                                </button>
-
-                            </div>
-
-
-                            <div class="mission-card">
-
-                                <h3>
-                                    ☁ High Altitude
-                                </h3>
-
-                                <p>
-                                    Produce enough lift in thinner
-                                    high-altitude air.
-                                </p>
-
-                                <button onclick="selectMission('highAltitude')">
-                                    Select Mission
-                                </button>
-
-                            </div>
-
-
-                            <div class="mission-card">
-
-                                <h3>
-                                    📦 Heavy Payload
-                                </h3>
-
-                                <p>
-                                    Support a large aircraft mass
-                                    while maintaining performance.
-                                </p>
-
-                                <button onclick="selectMission('heavyPayload')">
-                                    Select Mission
-                                </button>
-
-                            </div>
-
-
-                            <div class="mission-card">
-
-                                <h3>
-                                    ⭐ Tomcat Challenge
-                                </h3>
-
-                                <p>
-                                    Use the F-14 preset and experiment
-                                    with variable wing sweep.
-                                </p>
-
-                                <button onclick="selectMission('tomcat')">
-                                    Select Mission
-                                </button>
-
-                            </div>
-
-                        </div>
-
-
-                        <div
-                            id="missionPanel"
-                            class="mission-panel"
-                        >
-
-                            <h2>
-                                Select a Mission
-                            </h2>
-
-                            <p>
-                                Choose one of the challenges above to begin.
-                            </p>
-
-                        </div>
-
-
-                        <button
-                            class="mission-evaluate-button"
-                            onclick="evaluateMission()"
-                        >
-                            Evaluate Aircraft 🎯
-                        </button>
-
-
-                        <div
-                            id="missionResult"
-                            class="mission-panel"
-                        >
-
-                            <h2>
-                                Mission Score
-                            </h2>
-
-                            <p>
-                                Your score will appear here after you
-                                select a mission and evaluate your aircraft.
-                            </p>
-
-                        </div>
-
-                    </section>
-
-                </div>
-
-            </section>
-
-
-            <!-- ========================= -->
-            <!-- OPTIMIZER -->
-            <!-- ========================= -->
-
-            <section
-                id="optimizer"
-                class="page-section"
-            >
-
-                <div class="container">
-
-                    <section class="optimizer-section">
-
-                        <h1>
-                            Aircraft Design Optimizer
-                        </h1>
-
-                        <p>
-                            Choose an engineering goal and let AeroSim
-                            test multiple design configurations.
-                        </p>
-
-
-                        <div class="optimizer-controls">
 
                             <label>
 
-                                Optimization Goal
+                                Airspeed
 
-                                <select id="optimizationGoal">
+                                <div class="slider-value">
 
-                                    <option value="efficiency">
-                                        Best Lift-to-Drag Ratio
-                                    </option>
+                                    <span id="windSpeedValue">
+                                        80
+                                    </span>
 
-                                    <option value="stall">
-                                        Lowest Stall Speed
-                                    </option>
+                                    m/s
 
-                                    <option value="wingLoading">
-                                        Lowest Wing Loading
-                                    </option>
+                                </div>
 
-                                </select>
+                                <input
+                                    id="windSpeed"
+                                    type="range"
+                                    min="10"
+                                    max="300"
+                                    step="5"
+                                    value="80"
+                                    oninput="updateWindTunnel()"
+                                >
 
                             </label>
 
 
-                            <button onclick="optimizeDesign()">
-                                Optimize Design ⚙
+
+                            <label>
+
+                                Altitude
+
+                                <div class="slider-value">
+
+                                    <span id="windAltitudeValue">
+                                        0
+                                    </span>
+
+                                    m
+
+                                </div>
+
+                                <input
+                                    id="windAltitude"
+                                    type="range"
+                                    min="0"
+                                    max="20000"
+                                    step="500"
+                                    value="0"
+                                    oninput="updateWindTunnel()"
+                                >
+
+                            </label>
+
+                        </div>
+
+
+
+                        <div
+                            id="windSweepControl"
+                            class="wind-control-section"
+                            style="display:none;"
+                        >
+
+                            <div class="subsection-label">
+                                VARIABLE GEOMETRY
+                            </div>
+
+
+                            <label>
+
+                                Wing Sweep
+
+                                <div class="slider-value">
+
+                                    <span id="windSweepValue">
+                                        28
+                                    </span>°
+
+                                </div>
+
+                                <input
+                                    id="windSweep"
+                                    type="range"
+                                    min="28"
+                                    max="60"
+                                    step="1"
+                                    value="28"
+                                    oninput="updateWindTunnel()"
+                                >
+
+                            </label>
+
+                        </div>
+
+
+
+                        <div class="wind-control-section">
+
+                            <div class="subsection-label">
+                                DISPLAY
+                            </div>
+
+
+                            <label class="toggle-line">
+
+                                <input
+                                    id="showFlow"
+                                    type="checkbox"
+                                    checked
+                                    onchange="updateWindTunnel()"
+                                >
+
+                                Show airflow particles
+
+                            </label>
+
+
+                            <label class="toggle-line">
+
+                                <input
+                                    id="showPressure"
+                                    type="checkbox"
+                                    checked
+                                    onchange="updateWindTunnel()"
+                                >
+
+                                Show pressure regions
+
+                            </label>
+
+
+                            <label class="toggle-line">
+
+                                <input
+                                    id="autoRotateAircraft"
+                                    type="checkbox"
+                                    onchange="updateWindTunnel()"
+                                >
+
+                                Auto-rotate aircraft
+
+                            </label>
+
+                        </div>
+
+
+
+                        <button
+                            class="apply-wind-button"
+                            onclick="applyWindTunnelToSimulator()"
+                        >
+                            Apply Setup to Simulator ✈
+                        </button>
+
+                    </aside>
+
+                </div>
+
+
+
+                <!-- METRICS -->
+
+                <div class="wind-metrics">
+
+
+                    <div class="metric-card">
+
+                        <span>LIFT</span>
+
+                        <strong id="windLiftMetric">
+                            --
+                        </strong>
+
+                        <small>Newtons</small>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <span>DRAG</span>
+
+                        <strong id="windDragMetric">
+                            --
+                        </strong>
+
+                        <small>Newtons</small>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <span>L / D</span>
+
+                        <strong id="windLDMetric">
+                            --
+                        </strong>
+
+                        <small>Efficiency</small>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <span>MACH</span>
+
+                        <strong id="windMachMetric">
+                            --
+                        </strong>
+
+                        <small>Mach number</small>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <span>DYNAMIC PRESSURE</span>
+
+                        <strong id="windQMetric">
+                            --
+                        </strong>
+
+                        <small>Pa</small>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <span>FLOW STATE</span>
+
+                        <strong id="windFlowMetric">
+                            Attached
+                        </strong>
+
+                        <small>Simplified model</small>
+
+                    </div>
+
+
+                    <div class="metric-card lift-margin-card">
+
+                        <span>LIFT MARGIN</span>
+
+                        <strong id="windLiftMarginMetric">
+                            --
+                        </strong>
+
+                        <small id="windLiftMarginStatus">
+                            Lift − Weight
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    id="windTunnelAnalysis"
+                    class="wind-analysis"
+                >
+                    Adjust the controls to begin analysis.
+                </div>
+
+
+
+                <div class="model-warning">
+
+                    <strong>
+                        Educational Model:
+                    </strong>
+
+                    AeroSim's airflow, pressure, and stall
+                    graphics are simplified visualizations.
+                    This is not CFD software or certified
+                    aircraft-performance data.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- DESIGN LIBRARY -->
+        <!-- ================================== -->
+
+        <section
+            id="designLibrary"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="library-section">
+
+                    <div class="section-eyebrow">
+                        ENGINEERING NOTEBOOK
+                    </div>
+
+                    <h1>
+                        Design Library
+                    </h1>
+
+                    <p>
+                        Save aircraft configurations,
+                        add engineering notes, and reload
+                        them later.
+                    </p>
+
+
+
+                    <div class="save-design-panel">
+
+
+                        <label>
+
+                            Design Name
+
+                            <input
+                                id="designName"
+                                type="text"
+                                placeholder="Example: High Altitude Prototype"
+                                maxlength="60"
+                            >
+
+                        </label>
+
+
+
+                        <label>
+
+                            Engineering Notes
+
+                            <textarea
+                                id="designNotes"
+                                placeholder="Example: Larger wing reduced stall speed but increased drag."
+                                maxlength="400"
+                            ></textarea>
+
+                        </label>
+
+
+                        <button onclick="saveNamedDesign()">
+                            Save Current Design 💾
+                        </button>
+
+                    </div>
+
+
+
+                    <div class="library-header">
+
+                        <div>
+
+                            <div class="subsection-label">
+                                SAVED CONFIGURATIONS
+                            </div>
+
+                            <h2>
+                                My Aircraft Designs
+                            </h2>
+
+                        </div>
+
+                        <span id="savedDesignCount">
+                            0 designs
+                        </span>
+
+                    </div>
+
+
+
+                    <div
+                        id="savedDesigns"
+                        class="saved-designs"
+                    >
+
+                        <div class="empty-library">
+
+                            No saved aircraft yet.
+
+                            <br>
+
+                            Configure an aircraft in the simulator,
+                            then save it here.
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- MISSION MODE -->
+        <!-- ================================== -->
+
+        <section
+            id="missions"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="mission-section">
+
+                    <div class="section-eyebrow">
+                        ENGINEERING CHALLENGES
+                    </div>
+
+                    <h1>
+                        Mission Mode
+                    </h1>
+
+                    <p>
+                        Design an aircraft for a specific
+                        mission and let AeroSim evaluate it.
+                    </p>
+
+
+
+                    <div class="mission-grid">
+
+
+                        <div class="mission-card">
+
+                            <span>🛬</span>
+
+                            <h3>
+                                Short Takeoff
+                            </h3>
+
+                            <p>
+                                Design for strong low-speed performance.
+                            </p>
+
+                            <button onclick="selectMission('shortTakeoff')">
+                                Select Mission
                             </button>
 
                         </div>
 
 
-                        <div
-                            id="optimizationResult"
-                            class="optimization-result"
-                        >
+                        <div class="mission-card">
 
-                            Select an optimization goal and run the optimizer.
+                            <span>🌎</span>
+
+                            <h3>
+                                Efficient Cruise
+                            </h3>
+
+                            <p>
+                                Maximize aerodynamic efficiency.
+                            </p>
+
+                            <button onclick="selectMission('efficientCruise')">
+                                Select Mission
+                            </button>
 
                         </div>
 
-                    </section>
 
-                </div>
+                        <div class="mission-card">
 
-            </section>
+                            <span>☁</span>
+
+                            <h3>
+                                High Altitude
+                            </h3>
+
+                            <p>
+                                Maintain performance in thin air.
+                            </p>
+
+                            <button onclick="selectMission('highAltitude')">
+                                Select Mission
+                            </button>
+
+                        </div>
 
 
-            <!-- ========================= -->
-            <!-- ENGINEERING -->
-            <!-- ========================= -->
+                        <div class="mission-card">
 
-            <section
-                id="engineering"
-                class="page-section"
-            >
+                            <span>📦</span>
 
-                <div class="container">
+                            <h3>
+                                Heavy Payload
+                            </h3>
 
-                    <section class="engineering-section">
+                            <p>
+                                Support a large aircraft mass.
+                            </p>
 
-                        <h1>
-                            Engineering Behind AeroSim
-                        </h1>
+                            <button onclick="selectMission('heavyPayload')">
+                                Select Mission
+                            </button>
+
+                        </div>
+
+
+                        <div class="mission-card">
+
+                            <span>⭐</span>
+
+                            <h3>
+                                Tomcat Challenge
+                            </h3>
+
+                            <p>
+                                Experiment with variable wing sweep.
+                            </p>
+
+                            <button onclick="selectMission('tomcat')">
+                                Select Mission
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        id="missionPanel"
+                        class="mission-panel"
+                    >
+
+                        <h2>
+                            Select a Mission
+                        </h2>
 
                         <p>
-                            AeroSim uses simplified aerospace equations
-                            to explore aircraft performance.
+                            Choose a challenge above to begin.
+                        </p>
+
+                    </div>
+
+
+
+                    <button
+                        class="mission-evaluate-button"
+                        onclick="evaluateMission()"
+                    >
+                        Evaluate Aircraft 🎯
+                    </button>
+
+
+
+                    <div
+                        id="missionResult"
+                        class="mission-panel"
+                    >
+
+                        <h2>
+                            Mission Score
+                        </h2>
+
+                        <p>
+                            Your score will appear here.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- ATMOSPHERE -->
+        <!-- ================================== -->
+
+        <section
+            id="atmosphere"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="atmosphere-section">
+
+                    <div class="section-eyebrow">
+                        ENVIRONMENT MODEL
+                    </div>
+
+                    <h1>
+                        Atmosphere Lab
+                    </h1>
+
+                    <p>
+                        Explore how temperature, pressure,
+                        density, and speed of sound change
+                        with altitude.
+                    </p>
+
+
+
+                    <div class="earth-3d-wrapper">
+
+                        <div
+                            id="earthCanvas"
+                            class="earth-canvas"
+                        ></div>
+
+
+                        <div class="earth-altitude-badge">
+
+                            AIRCRAFT ALTITUDE
+
+                            <strong>
+                                <span id="earthAltitudeLabel">
+                                    0
+                                </span>
+                                m
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <p class="earth-instructions">
+                        Drag to rotate • Scroll to zoom
+                    </p>
+
+
+
+                    <div class="atmosphere-controls">
+
+                        <label>
+
+                            Altitude
+
+                            <input
+                                id="atmosphereAltitude"
+                                type="range"
+                                min="0"
+                                max="20000"
+                                step="100"
+                                value="0"
+                                oninput="updateAtmosphereLab()"
+                            >
+
+                        </label>
+
+
+                        <div class="altitude-readout">
+
+                            <strong>
+                                <span id="atmosphereAltitudeValue">
+                                    0
+                                </span>
+                                m
+                            </strong>
+
+                            <span id="atmosphereAltitudeFeet">
+                                0 ft
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="atmosphere-grid">
+
+
+                        <div class="atmosphere-card">
+
+                            <h3>Temperature</h3>
+
+                            <p id="atmosphereTemperature">
+                                --
+                            </p>
+
+                            <span id="atmosphereTemperatureC">
+                                --
+                            </span>
+
+                        </div>
+
+
+                        <div class="atmosphere-card">
+
+                            <h3>Pressure</h3>
+
+                            <p id="atmospherePressure">
+                                --
+                            </p>
+
+                            <span id="atmospherePressureKPA">
+                                --
+                            </span>
+
+                        </div>
+
+
+                        <div class="atmosphere-card">
+
+                            <h3>Air Density</h3>
+
+                            <p id="atmosphereDensity">
+                                --
+                            </p>
+
+                            <span>kg/m³</span>
+
+                        </div>
+
+
+                        <div class="atmosphere-card">
+
+                            <h3>Speed of Sound</h3>
+
+                            <p id="atmosphereSoundSpeed">
+                                --
+                            </p>
+
+                            <span id="atmosphereSoundMPH">
+                                --
+                            </span>
+
+                        </div>
+
+
+                        <div class="atmosphere-card">
+
+                            <h3>Layer</h3>
+
+                            <p id="atmosphereLayer">
+                                --
+                            </p>
+
+                        </div>
+
+
+                        <div class="atmosphere-card">
+
+                            <h3>
+                                Density vs Sea Level
+                            </h3>
+
+                            <p id="densityPercent">
+                                --
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <button onclick="sendAtmosphereToSimulator()">
+                        Use Altitude in Simulator ✈
+                    </button>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- FLIGHT ENVELOPE -->
+        <!-- ================================== -->
+
+        <section
+            id="flightEnvelope"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="engineering-section">
+
+                    <div class="section-eyebrow">
+                        OPERATING LIMITS
+                    </div>
+
+                    <h1>
+                        Flight Envelope
+                    </h1>
+
+                    <p>
+                        Explore how altitude changes
+                        the modeled stall boundary.
+                    </p>
+
+
+                    <button onclick="generateFlightEnvelope()">
+                        Generate Flight Envelope ✈
+                    </button>
+
+
+
+                    <div
+                        class="chart-container"
+                        style="height:470px;"
+                    >
+
+                        <div class="subsection-label">
+                            ALTITUDE ANALYSIS
+                        </div>
+
+                        <h2>
+                            Stall Speed vs. Altitude
+                        </h2>
+
+
+                        <div
+                            style="
+                                position:relative;
+                                height:370px;
+                                width:100%;
+                            "
+                        >
+                            <canvas id="flightEnvelopeChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        id="flightEnvelopeResult"
+                        class="result-box"
+                    >
+                        Generate the flight envelope
+                        to analyze your current aircraft.
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- OPTIMIZER -->
+        <!-- ================================== -->
+
+        <section
+            id="optimizer"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="optimizer-section">
+
+                    <div class="section-eyebrow">
+                        COMPUTATIONAL DESIGN SEARCH
+                    </div>
+
+                    <h1>
+                        Design Optimizer
+                    </h1>
+
+                    <p>
+                        Search simplified aircraft configurations
+                        for a selected engineering objective.
+                    </p>
+
+
+
+                    <div class="optimizer-controls">
+
+                        <label>
+
+                            Optimization Goal
+
+                            <select id="optimizationGoal">
+
+                                <option value="efficiency">
+                                    Best Lift-to-Drag Ratio
+                                </option>
+
+                                <option value="stall">
+                                    Lowest Stall Speed
+                                </option>
+
+                                <option value="wingLoading">
+                                    Lowest Wing Loading
+                                </option>
+
+                            </select>
+
+                        </label>
+
+
+                        <button onclick="optimizeDesign()">
+                            Optimize Design ⚙
+                        </button>
+
+                    </div>
+
+
+
+                    <div
+                        id="optimizationResult"
+                        class="optimization-result"
+                    >
+                        Select an optimization goal
+                        and run the optimizer.
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- ENGINEERING -->
+        <!-- ================================== -->
+
+        <section
+            id="engineering"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="engineering-section">
+
+                    <div class="section-eyebrow">
+                        MODEL DOCUMENTATION
+                    </div>
+
+                    <h1>
+                        Engineering Behind AeroSim
+                    </h1>
+
+                    <p>
+                        AeroSim uses simplified engineering
+                        models to make aircraft-performance
+                        concepts interactive.
+                    </p>
+
+
+
+                    <div class="engineering-grid">
+
+
+                        <div class="engineering-card">
+
+                            <h3>Lift</h3>
+
+                            <p class="equation">
+                                L = ½ρV²SC<sub>L</sub>
+                            </p>
+
+                            <p>
+                                Lift depends on density,
+                                velocity, wing area,
+                                and lift coefficient.
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>Drag</h3>
+
+                            <p class="equation">
+                                D = ½ρV²SC<sub>D</sub>
+                            </p>
+
+                            <p>
+                                Drag is calculated from
+                                dynamic pressure and CD.
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>Dynamic Pressure</h3>
+
+                            <p class="equation">
+                                q = ½ρV²
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>Stall Speed</h3>
+
+                            <p>
+                                Stall speed depends on
+                                weight, density, wing area,
+                                and CLmax.
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>
+                                Standard Atmosphere
+                            </h3>
+
+                            <p>
+                                AeroSim models temperature,
+                                pressure, density,
+                                and speed of sound.
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>
+                                Virtual Wind Tunnel
+                            </h3>
+
+                            <p>
+                                The airflow, pressure, and
+                                separation effects are simplified
+                                educational visualizations.
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>Lift Margin</h3>
+
+                            <p class="equation">
+                                Lift Margin = L − W
+                            </p>
+
+                            <p>
+                                Positive lift margin means modeled
+                                lift exceeds aircraft weight
+                                at the selected condition.
+                            </p>
+
+                        </div>
+
+
+                        <div class="engineering-card">
+
+                            <h3>
+                                Design Library
+                            </h3>
+
+                            <p>
+                                Saved configurations allow
+                                repeated engineering tests
+                                without rebuilding each design.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="engineering-note">
+
+                        <strong>
+                            Modeling Note:
+                        </strong>
+
+                        AeroSim is an educational simulation.
+                        Its simplified models are not suitable
+                        for real aircraft certification,
+                        engineering validation, or flight planning.
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================== -->
+        <!-- CREATOR -->
+        <!-- ================================== -->
+
+        <section
+            id="creator"
+            class="page-section"
+        >
+
+            <div class="container">
+
+                <section class="about-creator">
+
+                    <img
+                        src="connor-headshot.jpeg"
+                        alt="Connor Land"
+                        class="creator-photo"
+                    >
+
+
+                    <div class="creator-info">
+
+                        <div class="section-eyebrow">
+                            PROJECT CREATOR
+                        </div>
+
+                        <h1>
+                            About the Creator
+                        </h1>
+
+                        <h2>
+                            Connor Land
+                        </h2>
+
+
+                        <p>
+                            I've loved planes for as long as I can remember.
+                            When I was younger, I was always fascinated by
+                            how they worked and how something so massive
+                            could actually fly. As I've gotten older,
+                            that interest has turned into a real passion
+                            for aerospace engineering and a goal of
+                            hopefully designing aircraft myself one day.
                         </p>
 
 
-                        <div class="engineering-grid">
-
-                            <div class="engineering-card">
-
-                                <h3>Lift</h3>
-
-                                <p>
-                                    <strong>
-                                        L = ½ρV²SCL
-                                    </strong>
-                                </p>
-
-                                <p>
-                                    Lift depends on air density, velocity,
-                                    wing area, and lift coefficient.
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>Drag</h3>
-
-                                <p>
-                                    <strong>
-                                        D = ½ρV²SCD
-                                    </strong>
-                                </p>
-
-                                <p>
-                                    Drag resists aircraft motion through air.
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>Stall Speed</h3>
-
-                                <p>
-                                    Stall speed depends on weight,
-                                    air density, wing area, and CLmax.
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>
-                                    Lift-to-Drag Ratio
-                                </h3>
-
-                                <p>
-                                    L/D compares aerodynamic lift
-                                    with aerodynamic drag.
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>
-                                    Wing Loading
-                                </h3>
-
-                                <p>
-                                    <strong>
-                                        Weight ÷ Wing Area
-                                    </strong>
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>
-                                    Altitude & Air Density
-                                </h3>
-
-                                <p>
-                                    AeroSim estimates density using
-                                    a simplified atmosphere model.
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>
-                                    F-14 Wing Sweep
-                                </h3>
-
-                                <p>
-                                    The wing-sweep model is a simplified
-                                    educational approximation.
-                                </p>
-
-                            </div>
-
-
-                            <div class="engineering-card">
-
-                                <h3>
-                                    Optimization
-                                </h3>
-
-                                <p>
-                                    AeroSim searches through multiple
-                                    design combinations and compares them.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="engineering-note">
-
-                            <strong>
-                                Modeling Note:
-                            </strong>
-
-                            AeroSim is an educational simulation tool
-                            and should not be used for real aircraft
-                            certification or flight planning.
-
-                        </div>
-
-                    </section>
-
-                </div>
-
-            </section>
-
-
-            <!-- ========================= -->
-            <!-- CREATOR -->
-            <!-- ========================= -->
-
-            <section
-                id="creator"
-                class="page-section"
-            >
-
-                <div class="container">
-
-                    <section class="about-creator">
-
-                        <img
-                            src="connor-headshot.jpeg"
-                            alt="AeroSim creator"
-                            class="creator-photo"
-                        >
-
-<div class="creator-info">
-
-    <h1>About the Creator</h1>
-
-    <h2>Connor Land</h2>
-
-    <p>
-        I've loved planes for as long as I can remember. When I was
-        younger, I was always fascinated by how they worked and how
-        something so massive could actually fly. As I've gotten older,
-        that interest has turned into a real passion for aerospace
-        engineering and a goal of hopefully designing aircraft myself
-        one day.
-    </p>
-
-    <p>
-        Over the years I've become more interested in the engineering
-        behind aviation, especially aerodynamics, physics, and the way
-        different aircraft designs can completely change performance.
-        I wanted to do more than just learn about those ideas in class
-        or online, so I decided to actually build something with them.
-    </p>
-
-    <p>
-        That's where AeroSim came from. It originally started as a
-        pretty simple lift calculator, but I kept thinking of things
-        I wanted to add. It eventually grew into a much bigger project
-        where you can experiment with aircraft designs, compare their
-        performance, complete missions, optimize designs, and see how
-        changing different variables affects flight.
-    </p>
-
-    <p>
-        One of my favorite parts of the project is the F-14 Tomcat
-        simulation. The F-14 has always been one of my favorite
-        aircraft, so I wanted to include my own version of its
-        variable wing-sweep concept and connect it to the aerodynamic
-        calculations in AeroSim.
-    </p>
-
-    <p>
-        AeroSim definitely isn't finished. As I learn more about
-        aerospace engineering, physics, math, and programming, I want
-        the project to grow with me. My goal is to keep improving the
-        models, add more advanced features, and make AeroSim more
-        realistic as my own understanding of aerospace engineering
-        improves.
-    </p>
-
-    <p>
-        <strong>
-            Connor Land • Sequoyah High School • Class of 2029
-        </strong>
-    </p>
+                        <p>
+                            Over the years I've become more interested
+                            in the engineering behind aviation,
+                            especially aerodynamics, physics, and how
+                            different aircraft designs can completely
+                            change performance. I wanted to do more than
+                            just learn about those ideas in class or
+                            online, so I decided to actually build
+                            something with them.
+                        </p>
+
+
+                        <p>
+                            That's where AeroSim came from. It started
+                            as a simple lift calculator, but I kept
+                            thinking of things I wanted to add.
+                            It has grown into an interactive aerospace
+                            project with performance calculations,
+                            design comparison, mission challenges,
+                            optimization, atmosphere modeling,
+                            flight-envelope analysis, variable wing
+                            sweep, a virtual wind tunnel, and a
+                            design library.
+                        </p>
+
+
+                        <p>
+                            One of my favorite parts of the project
+                            is the F-14 Tomcat demonstration.
+                            The F-14 has always been one of my favorite
+                            aircraft, so I wanted to include a simplified
+                            version of its variable wing-sweep concept.
+                        </p>
+
+
+                        <p>
+                            AeroSim definitely isn't finished.
+                            As I learn more about aerospace engineering,
+                            physics, math, and programming, I want
+                            the project to grow with me.
+                        </p>
+
+
+                        <p class="creator-signature">
+                            Connor Land • Sequoyah High School •
+                            Class of 2029
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+    </main>
 
 </div>
 
-                    </section>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- ====================================== -->
+<!-- CHART.JS -->
+<!-- ====================================== -->
 
-    <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+
+
+<!-- ====================================== -->
+<!-- THREE.JS -->
+<!-- ====================================== -->
+
+<script type="importmap">
+
+{
+    "imports": {
+        "three":
+        "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+
+        "three/addons/":
+        "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+}
+
+</script>
+
+
+
+<script type="module">
+
+import * as THREE from "three";
+
+import {
+    OrbitControls
+} from "three/addons/controls/OrbitControls.js";
+
+
+
+/* ==========================================
+   EARTH
+========================================== */
+
+let earthScene;
+let earthCamera;
+let earthRenderer;
+let earthControls;
+let earthMarker;
+let earthMarkerOrbit;
+
+
+function initEarth() {
+
+    const container =
+        document.getElementById("earthCanvas");
+
+    if (!container) return;
+
+
+    earthScene =
+        new THREE.Scene();
+
+
+    earthCamera =
+        new THREE.PerspectiveCamera(
+            45,
+            1,
+            0.1,
+            1000
+        );
+
+
+    earthCamera.position.z = 4.2;
+
+
+    earthRenderer =
+        new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true
+        });
+
+
+    earthRenderer.setPixelRatio(
+        Math.min(
+            window.devicePixelRatio,
+            2
+        )
+    );
+
+
+    container.appendChild(
+        earthRenderer.domElement
+    );
+
+
+    earthControls =
+        new OrbitControls(
+            earthCamera,
+            earthRenderer.domElement
+        );
+
+
+    earthControls.enablePan = false;
+    earthControls.enableDamping = true;
+    earthControls.autoRotate = true;
+    earthControls.autoRotateSpeed = 0.3;
+    earthControls.minDistance = 2.7;
+    earthControls.maxDistance = 7;
+
+
+
+    earthScene.add(
+        new THREE.AmbientLight(
+            0xffffff,
+            1.5
+        )
+    );
+
+
+    const sunlight =
+        new THREE.DirectionalLight(
+            0xffffff,
+            3
+        );
+
+
+    sunlight.position.set(
+        5,
+        3,
+        5
+    );
+
+
+    earthScene.add(
+        sunlight
+    );
+
+
+
+    const material =
+        new THREE.MeshPhongMaterial({
+            color: 0x2679b8
+        });
+
+
+    const earth =
+        new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                1,
+                96,
+                96
+            ),
+
+            material
+
+        );
+
+
+    earthScene.add(
+        earth
+    );
+
+
+
+    new THREE.TextureLoader().load(
+
+        "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+
+        function(texture) {
+
+            texture.colorSpace =
+                THREE.SRGBColorSpace;
+
+            material.map = texture;
+
+            material.color.set(
+                0xffffff
+            );
+
+            material.needsUpdate =
+                true;
+
+        }
+
+    );
+
+
+
+    const glow =
+        new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                1.035,
+                64,
+                64
+            ),
+
+            new THREE.MeshBasicMaterial({
+
+                color: 0x4da3ff,
+
+                transparent: true,
+
+                opacity: 0.08,
+
+                side: THREE.BackSide
+
+            })
+
+        );
+
+
+    earthScene.add(
+        glow
+    );
+
+
+
+    earthMarkerOrbit =
+        new THREE.Group();
+
+
+    earthScene.add(
+        earthMarkerOrbit
+    );
+
+
+    earthMarker =
+        new THREE.Mesh(
+
+            new THREE.ConeGeometry(
+                0.045,
+                0.14,
+                12
+            ),
+
+            new THREE.MeshStandardMaterial({
+                color: 0xffffff
+            })
+
+        );
+
+
+    earthMarker.rotation.z =
+        -Math.PI / 2;
+
+
+    earthMarkerOrbit.add(
+        earthMarker
+    );
+
+
+    resizeEarth();
+
+    setGlobeAltitude(0);
+}
+
+
+
+function resizeEarth() {
+
+    const container =
+        document.getElementById(
+            "earthCanvas"
+        );
+
+
+    if (
+        !container ||
+        !earthRenderer ||
+        !earthCamera
+    ) return;
+
+
+    const width =
+        container.clientWidth;
+
+
+    const height =
+        container.clientHeight;
+
+
+    if (
+        width === 0 ||
+        height === 0
+    ) return;
+
+
+    earthRenderer.setSize(
+        width,
+        height,
+        false
+    );
+
+
+    earthCamera.aspect =
+        width / height;
+
+
+    earthCamera.updateProjectionMatrix();
+}
+
+
+
+function setGlobeAltitude(altitude) {
+
+    if (!earthMarker) return;
+
+
+    const fraction =
+        THREE.MathUtils.clamp(
+            altitude / 20000,
+            0,
+            1
+        );
+
+
+    earthMarker.position.x =
+        1.12 +
+        fraction *
+        0.55;
+
+
+    const label =
+        document.getElementById(
+            "earthAltitudeLabel"
+        );
+
+
+    if (label) {
+
+        label.textContent =
+            Math.round(
+                altitude
+            ).toLocaleString();
+
+    }
+}
+
+
+window.setGlobeAltitude =
+    setGlobeAltitude;
+
+
+
+/* ==========================================
+   WIND TUNNEL
+========================================== */
+
+let windScene;
+let windCamera;
+let windRenderer;
+let windControls;
+
+let aircraftGroup;
+
+let leftWindWing;
+let rightWindWing;
+
+let airflowPoints;
+let airflowBase;
+
+let pressureTop;
+let pressureBottom;
+
+let windPaused = false;
+let windAutoRotate = false;
+let windInitialized = false;
+
+
+function initWindTunnel() {
+
+    const container =
+        document.getElementById(
+            "windTunnelCanvas"
+        );
+
+
+    if (!container) return;
+
+
+    windScene =
+        new THREE.Scene();
+
+
+    windScene.fog =
+        new THREE.Fog(
+            0x020912,
+            12,
+            24
+        );
+
+
+    windCamera =
+        new THREE.PerspectiveCamera(
+            42,
+            1,
+            0.1,
+            100
+        );
+
+
+    windCamera.position.set(
+        6.5,
+        3.5,
+        7.5
+    );
+
+
+    windRenderer =
+        new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true
+        });
+
+
+    windRenderer.setPixelRatio(
+        Math.min(
+            window.devicePixelRatio,
+            2
+        )
+    );
+
+
+    container.appendChild(
+        windRenderer.domElement
+    );
+
+
+    windControls =
+        new OrbitControls(
+            windCamera,
+            windRenderer.domElement
+        );
+
+
+    windControls.enablePan = false;
+    windControls.enableDamping = true;
+    windControls.dampingFactor = 0.06;
+
+    windControls.minDistance = 4;
+    windControls.maxDistance = 16;
+
+
+    windScene.add(
+
+        new THREE.AmbientLight(
+            0xffffff,
+            1.2
+        )
+
+    );
+
+
+    const light =
+        new THREE.DirectionalLight(
+            0xcbe8ff,
+            4
+        );
+
+
+    light.position.set(
+        4,
+        7,
+        5
+    );
+
+
+    windScene.add(
+        light
+    );
+
+
+    const fill =
+        new THREE.DirectionalLight(
+            0x4da3ff,
+            2
+        );
+
+
+    fill.position.set(
+        -6,
+        2,
+        -4
+    );
+
+
+    windScene.add(
+        fill
+    );
+
+
+    createTunnelFloor();
+
+    createAircraft();
+
+    createAirflow();
+
+    createPressureIndicators();
+
+
+    windInitialized = true;
+
+
+    resizeWindTunnel();
+
+
+    window.updateWindTunnel();
+}
+
+
+
+function createTunnelFloor() {
+
+    const grid =
+        new THREE.GridHelper(
+            20,
+            40,
+            0x1d6098,
+            0x12334d
+        );
+
+
+    grid.position.y =
+        -2;
+
+
+    grid.material.transparent =
+        true;
+
+
+    grid.material.opacity =
+        0.30;
+
+
+    windScene.add(
+        grid
+    );
+}
+
+
+
+function createAircraft() {
+
+    aircraftGroup =
+        new THREE.Group();
+
+
+    windScene.add(
+        aircraftGroup
+    );
+
+
+    const metal =
+        new THREE.MeshStandardMaterial({
+
+            color: 0xa8bac9,
+
+            metalness: 0.62,
+
+            roughness: 0.28
+
+        });
+
+
+    const dark =
+        new THREE.MeshStandardMaterial({
+
+            color: 0x203746,
+
+            metalness: 0.4,
+
+            roughness: 0.3
+
+        });
+
+
+
+    const fuselage =
+        new THREE.Mesh(
+
+            new THREE.CapsuleGeometry(
+                0.34,
+                3.5,
+                12,
+                24
+            ),
+
+            metal
+
+        );
+
+
+    fuselage.rotation.z =
+        Math.PI / 2;
+
+
+    aircraftGroup.add(
+        fuselage
+    );
+
+
+
+    const nose =
+        new THREE.Mesh(
+
+            new THREE.ConeGeometry(
+                0.34,
+                1.1,
+                32
+            ),
+
+            metal
+
+        );
+
+
+    nose.rotation.z =
+        -Math.PI / 2;
+
+
+    nose.position.x =
+        2.75;
+
+
+    aircraftGroup.add(
+        nose
+    );
+
+
+
+    const cockpit =
+        new THREE.Mesh(
+
+            new THREE.SphereGeometry(
+                0.38,
+                24,
+                16
+            ),
+
+            dark
+
+        );
+
+
+    cockpit.scale.set(
+        1.25,
+        0.6,
+        0.65
+    );
+
+
+    cockpit.position.set(
+        1.15,
+        0.3,
+        0
+    );
+
+
+    aircraftGroup.add(
+        cockpit
+    );
+
+
+
+    const wingGeometry =
+        new THREE.BoxGeometry(
+            2.8,
+            0.12,
+            1.25
+        );
+
+
+    leftWindWing =
+        new THREE.Mesh(
+            wingGeometry,
+            metal
+        );
+
+
+    leftWindWing.position.set(
+        -0.2,
+        0,
+        1.35
+    );
+
+
+    leftWindWing.rotation.y =
+        -0.18;
+
+
+    aircraftGroup.add(
+        leftWindWing
+    );
+
+
+
+    rightWindWing =
+        new THREE.Mesh(
+            wingGeometry,
+            metal
+        );
+
+
+    rightWindWing.position.set(
+        -0.2,
+        0,
+        -1.35
+    );
+
+
+    rightWindWing.rotation.y =
+        0.18;
+
+
+    aircraftGroup.add(
+        rightWindWing
+    );
+
+
+
+    const horizontalTail =
+        new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                1.25,
+                0.08,
+                2
+            ),
+
+            metal
+
+        );
+
+
+    horizontalTail.position.x =
+        -2;
+
+
+    aircraftGroup.add(
+        horizontalTail
+    );
+
+
+
+    const verticalTail =
+        new THREE.Mesh(
+
+            new THREE.BoxGeometry(
+                1.1,
+                1,
+                0.08
+            ),
+
+            metal
+
+        );
+
+
+    verticalTail.position.set(
+        -1.85,
+        0.5,
+        0
+    );
+
+
+    aircraftGroup.add(
+        verticalTail
+    );
+}
+
+
+
+function createAirflow() {
+
+    const count = 950;
+
+
+    const positions =
+        new Float32Array(
+            count * 3
+        );
+
+
+    airflowBase = [];
+
+
+    for (
+        let i = 0;
+        i < count;
+        i++
+    ) {
+
+        const x =
+            THREE.MathUtils.randFloat(
+                -10,
+                10
+            );
+
+
+        const y =
+            THREE.MathUtils.randFloat(
+                -2.8,
+                2.8
+            );
+
+
+        const z =
+            THREE.MathUtils.randFloat(
+                -4.5,
+                4.5
+            );
+
+
+        positions[
+            i * 3
+        ] = x;
+
+
+        positions[
+            i * 3 + 1
+        ] = y;
+
+
+        positions[
+            i * 3 + 2
+        ] = z;
+
+
+        airflowBase.push({
+            y,
+            z
+        });
+    }
+
+
+    const geometry =
+        new THREE.BufferGeometry();
+
+
+    geometry.setAttribute(
+
+        "position",
+
+        new THREE.BufferAttribute(
+            positions,
+            3
+        )
+
+    );
+
+
+    const material =
+        new THREE.PointsMaterial({
+
+            color: 0x58b8ff,
+
+            size: 0.045,
+
+            transparent: true,
+
+            opacity: 0.75,
+
+            depthWrite: false
+
+        });
+
+
+    airflowPoints =
+        new THREE.Points(
+            geometry,
+            material
+        );
+
+
+    windScene.add(
+        airflowPoints
+    );
+}
+
+
+
+function createPressureIndicators() {
+
+    const upperMaterial =
+        new THREE.MeshBasicMaterial({
+
+            color: 0x36a2ff,
+
+            transparent: true,
+
+            opacity: 0.22,
+
+            side: THREE.DoubleSide
+
+        });
+
+
+    const lowerMaterial =
+        new THREE.MeshBasicMaterial({
+
+            color: 0xff8a3d,
+
+            transparent: true,
+
+            opacity: 0.18,
+
+            side: THREE.DoubleSide
+
+        });
+
+
+    pressureTop =
+        new THREE.Mesh(
+
+            new THREE.PlaneGeometry(
+                5.2,
+                2.7
+            ),
+
+            upperMaterial
+
+        );
+
+
+    pressureTop.rotation.x =
+        -Math.PI / 2;
+
+
+    pressureTop.position.set(
+        -0.2,
+        0.27,
+        0
+    );
+
+
+    windScene.add(
+        pressureTop
+    );
+
+
+
+    pressureBottom =
+        new THREE.Mesh(
+
+            new THREE.PlaneGeometry(
+                5.2,
+                2.7
+            ),
+
+            lowerMaterial
+
+        );
+
+
+    pressureBottom.rotation.x =
+        -Math.PI / 2;
+
+
+    pressureBottom.position.set(
+        -0.2,
+        -0.27,
+        0
+    );
+
+
+    windScene.add(
+        pressureBottom
+    );
+}
+
+
+
+function resizeWindTunnel() {
+
+    const container =
+        document.getElementById(
+            "windTunnelCanvas"
+        );
+
+
+    if (
+        !container ||
+        !windRenderer ||
+        !windCamera
+    ) return;
+
+
+    const width =
+        container.clientWidth;
+
+
+    const height =
+        container.clientHeight;
+
+
+    if (
+        width === 0 ||
+        height === 0
+    ) return;
+
+
+    windRenderer.setSize(
+        width,
+        height,
+        false
+    );
+
+
+    windCamera.aspect =
+        width / height;
+
+
+    windCamera.updateProjectionMatrix();
+}
+
+
+
+window.updateWindTunnelScene =
+function(state) {
+
+    if (
+        !windInitialized ||
+        !aircraftGroup
+    ) return;
+
+
+    aircraftGroup.rotation.z =
+        THREE.MathUtils.degToRad(
+            state.aoa
+        );
+
+
+    const sweepOffset =
+        THREE.MathUtils.degToRad(
+
+            Math.max(
+                0,
+                state.sweep -
+                28
+            ) *
+            0.72
+
+        );
+
+
+    leftWindWing.rotation.y =
+        -0.18 -
+        sweepOffset;
+
+
+    rightWindWing.rotation.y =
+        0.18 +
+        sweepOffset;
+
+
+
+    airflowPoints.visible =
+        state.showFlow;
+
+
+    pressureTop.visible =
+        state.showPressure;
+
+
+    pressureBottom.visible =
+        state.showPressure;
+
+
+    const pressureStrength =
+        THREE.MathUtils.clamp(
+
+            Math.abs(
+                state.aoa
+            ) /
+            18,
+
+            0.05,
+
+            1
+
+        );
+
+
+    pressureTop.material.opacity =
+        0.10 +
+        pressureStrength *
+        0.40;
+
+
+    pressureBottom.material.opacity =
+        0.08 +
+        pressureStrength *
+        0.34;
+
+
+    windAutoRotate =
+        state.autoRotate;
+};
+
+
+
+window.resetWindTunnelCamera =
+function() {
+
+    if (
+        !windCamera ||
+        !windControls
+    ) return;
+
+
+    windCamera.position.set(
+        6.5,
+        3.5,
+        7.5
+    );
+
+
+    windControls.target.set(
+        0,
+        0,
+        0
+    );
+
+
+    windControls.update();
+};
+
+
+
+window.toggleWindTunnelPause =
+function() {
+
+    windPaused =
+        !windPaused;
+
+
+    const button =
+        document.getElementById(
+            "windPauseButton"
+        );
+
+
+    if (button) {
+
+        button.textContent =
+            windPaused
+                ? "Resume Flow"
+                : "Pause Flow";
+    }
+};
+
+
+
+function animateAirflow() {
+
+    if (
+        !airflowPoints ||
+        windPaused
+    ) return;
+
+
+    const positions =
+        airflowPoints
+            .geometry
+            .attributes
+            .position;
+
+
+    const aoa =
+        Number(
+            document.getElementById(
+                "windAoA"
+            ).value
+        );
+
+
+    const speed =
+        Number(
+            document.getElementById(
+                "windSpeed"
+            ).value
+        );
+
+
+    const stallFactor =
+        Math.max(
+
+            0,
+
+            (
+                Math.abs(
+                    aoa
+                ) -
+                13
+            ) /
+            7
+
+        );
+
+
+    const flowSpeed =
+        0.025 +
+        speed /
+        7000;
+
+
+    for (
+        let i = 0;
+        i < positions.count;
+        i++
+    ) {
+
+        let x =
+            positions.getX(i);
+
+
+        let y =
+            positions.getY(i);
+
+
+        let z =
+            positions.getZ(i);
+
+
+        x += flowSpeed;
+
+
+        const nearAircraft =
+            x > -3 &&
+            x < 3;
+
+
+        if (nearAircraft) {
+
+            if (
+                Math.abs(z) <
+                3
+            ) {
+
+                y +=
+                    aoa *
+                    0.003;
+
+
+                if (
+                    stallFactor > 0
+                ) {
+
+                    y +=
+
+                        Math.sin(
+                            x * 4 +
+                            i
+                        ) *
+
+                        0.022 *
+
+                        stallFactor;
+
+
+                    z +=
+
+                        Math.cos(
+                            x * 3 +
+                            i
+                        ) *
+
+                        0.018 *
+
+                        stallFactor;
+                }
+            }
+        }
+
+
+        if (
+            x > 10
+        ) {
+
+            x = -10;
+
+            y =
+                airflowBase[i].y;
+
+            z =
+                airflowBase[i].z;
+        }
+
+
+        positions.setXYZ(
+            i,
+            x,
+            y,
+            z
+        );
+    }
+
+
+    positions.needsUpdate =
+        true;
+}
+
+
+
+function animate() {
+
+    requestAnimationFrame(
+        animate
+    );
+
+
+    if (earthControls) {
+
+        earthControls.update();
+    }
+
+
+    if (earthMarkerOrbit) {
+
+        earthMarkerOrbit.rotation.y +=
+            0.001;
+    }
+
+
+    if (
+        earthRenderer &&
+        earthScene &&
+        earthCamera
+    ) {
+
+        earthRenderer.render(
+            earthScene,
+            earthCamera
+        );
+    }
+
+
+
+    if (windControls) {
+
+        windControls.update();
+    }
+
+
+    animateAirflow();
+
+
+    if (
+        windAutoRotate &&
+        aircraftGroup
+    ) {
+
+        aircraftGroup.rotation.y +=
+            0.003;
+    }
+
+
+    if (
+        windRenderer &&
+        windScene &&
+        windCamera
+    ) {
+
+        windRenderer.render(
+            windScene,
+            windCamera
+        );
+    }
+}
+
+
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        resizeEarth();
+
+        resizeWindTunnel();
+    }
+);
+
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        initEarth();
+
+        initWindTunnel();
+
+        animate();
+    }
+);
+
+</script>
+
 
 </body>
 
